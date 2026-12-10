@@ -10,7 +10,7 @@ use Illuminate\View\View;
 
 class AuthController extends Controller
 {
-    public function showLoginForm(): View|RedirectResponse
+    public function showLogin(): View|RedirectResponse
     {
         if (Auth::check()) {
             return redirect($this->redirectPathFor(Auth::user()));

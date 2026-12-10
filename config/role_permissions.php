@@ -17,7 +17,7 @@ return [
         'comenzi' => [
             'create' => ['Administrator', 'Manager_Comenzi'],
             'read' => ['Administrator', 'Inginer_Productie', 'Manager_Comenzi', 'Operator_Productie'],
-            'update' => ['Administrator', 'Manager_Comenzi'],
+            'update' => ['Administrator', 'Manager_Comenzi', 'Operator_Productie'],
             'delete' => ['Administrator', 'Manager_Comenzi'],
         ],
         'produse' => [
@@ -93,7 +93,7 @@ return [
             'delete' => ['Administrator', 'Manager_Comenzi'],
         ],
         'alerte_materiale' => [
-            'create' => ['Administrator', 'Inginer_Productie', 'Manager_Comenzi'],
+            'create' => ['Administrator', 'Inginer_Productie', 'Manager_Comenzi', 'Operator_Productie'],
             'read' => ['Administrator', 'Inginer_Productie', 'Manager_Comenzi'],
             'update' => ['Administrator', 'Inginer_Productie', 'Manager_Comenzi'],
             'delete' => ['Administrator'],

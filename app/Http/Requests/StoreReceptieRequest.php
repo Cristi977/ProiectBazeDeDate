@@ -20,8 +20,6 @@ class StoreReceptieRequest extends FormRequest
     {
         return [
             'ID_Productie' => ['required', 'integer', Rule::exists('productie', 'ID_Productie')],
-            'ID_Comanda' => ['required', 'integer', Rule::exists('comenzi', 'ID_Comanda')],
-            'Data_Receptie' => ['required', 'date'],
             'Cantitate' => ['required', 'integer', 'min:1'],
         ];
     }
