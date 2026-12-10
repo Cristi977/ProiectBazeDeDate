@@ -2,10 +2,15 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasRoleTablePermissions;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class IntrareMaterial extends Model
 {
+    use HasRoleTablePermissions;
+
     protected $table = 'intrari_materiale';
 
     protected $primaryKey = 'ID_Intrare';
@@ -30,7 +35,7 @@ class IntrareMaterial extends Model
         'Cost_Unitar' => 'decimal:4',
     ];
 
-    public function material()
+    public function material(): BelongsTo
     {
         return $this->belongsTo(
             Material::class,
@@ -39,7 +44,7 @@ class IntrareMaterial extends Model
         );
     }
 
-    public function utilizator()
+    public function utilizator(): BelongsTo
     {
         return $this->belongsTo(
             Utilizator::class,
@@ -48,12 +53,19 @@ class IntrareMaterial extends Model
         );
     }
 
-    public function consumuri()
+    public function consumuri(): HasMany
     {
         return $this->hasMany(
             ConsumMaterial::class,
             'ID_Intrare',
             'ID_Intrare'
         );
+    }
+
+    public function cantitateRamasaLot(): float
+    {
+        $consumata = $this->consumuri()->sum('Cantitate_Consumata');
+
+        return (float) $this->Cantitate - (float) $consumata;
     }
 }

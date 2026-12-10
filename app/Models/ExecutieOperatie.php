@@ -2,10 +2,15 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasRoleTablePermissions;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class ExecutieOperatie extends Model
 {
+    use HasRoleTablePermissions;
+
     protected $table = 'executii_operatii';
 
     protected $primaryKey = 'ID_Executie';
@@ -37,7 +42,7 @@ class ExecutieOperatie extends Model
         'Rebuturi' => 'integer',
     ];
 
-    public function productie()
+    public function productie(): BelongsTo
     {
         return $this->belongsTo(
             Productie::class,
@@ -46,17 +51,16 @@ class ExecutieOperatie extends Model
         );
     }
 
-    public function produs()
+    public function pas(): BelongsTo
     {
-        return $this->belongsTo(Produs::class, 'ID_Produs', 'ID_Produs');
+        return $this->belongsTo(
+            PasPrelucrare::class,
+            'ID_Pas',
+            'ID_Pas'
+        );
     }
 
-    public function pas()
-    {
-        return $this->belongsTo(PasPrelucrare::class, 'ID_Pas', 'ID_Pas');
-    }
-
-    public function operator()
+    public function operator(): BelongsTo
     {
         return $this->belongsTo(
             Utilizator::class,
@@ -65,7 +69,7 @@ class ExecutieOperatie extends Model
         );
     }
 
-    public function consumuri()
+    public function consumuri(): HasMany
     {
         return $this->hasMany(
             ConsumMaterial::class,

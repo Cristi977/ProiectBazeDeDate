@@ -2,10 +2,20 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasRoleTablePermissions;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class AlertaMaterial extends Model
 {
+    use HasRoleTablePermissions;
+
+    public const STARI = [
+        'Activa',
+        'Rezolvata',
+        'Anulata',
+    ];
+
     protected $table = 'alerte_materiale';
 
     protected $primaryKey = 'ID_Alerta';
@@ -34,7 +44,7 @@ class AlertaMaterial extends Model
         'ID_Utilizator_Rezolvare' => 'integer',
     ];
 
-    public function material()
+    public function material(): BelongsTo
     {
         return $this->belongsTo(
             Material::class,
@@ -43,7 +53,7 @@ class AlertaMaterial extends Model
         );
     }
 
-    public function comanda()
+    public function comanda(): BelongsTo
     {
         return $this->belongsTo(
             Comanda::class,
@@ -52,7 +62,7 @@ class AlertaMaterial extends Model
         );
     }
 
-    public function utilizatorRezolvare()
+    public function utilizatorRezolvare(): BelongsTo
     {
         return $this->belongsTo(
             Utilizator::class,

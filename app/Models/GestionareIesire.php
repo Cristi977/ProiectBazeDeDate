@@ -2,10 +2,14 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasRoleTablePermissions;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class GestionareIesire extends Model
 {
+    use HasRoleTablePermissions;
+
     protected $table = 'gestionare_iesiri';
 
     protected $primaryKey = 'ID_Iesire';
@@ -29,7 +33,7 @@ class GestionareIesire extends Model
         'Cantitate' => 'integer',
     ];
 
-    public function comanda()
+    public function comanda(): BelongsTo
     {
         return $this->belongsTo(
             Comanda::class,
@@ -38,17 +42,12 @@ class GestionareIesire extends Model
         );
     }
 
-    public function produs()
+    public function produs(): BelongsTo
     {
         return $this->belongsTo(Produs::class, 'ID_Produs', 'ID_Produs');
     }
 
-    public function stoc()
-    {
-        return $this->belongsTo(Stoc::class, 'ID_Produs', 'ID_Produs');
-    }
-
-    public function utilizator()
+    public function utilizator(): BelongsTo
     {
         return $this->belongsTo(
             Utilizator::class,

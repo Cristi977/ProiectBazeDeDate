@@ -2,10 +2,14 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasRoleTablePermissions;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Receptie extends Model
 {
+    use HasRoleTablePermissions;
+
     protected $table = 'receptie';
 
     protected $primaryKey = 'ID_Receptie';
@@ -15,7 +19,6 @@ class Receptie extends Model
     protected $fillable = [
         'ID_Productie',
         'ID_Comanda',
-        'ID_Produs',
         'ID_Utilizator',
         'Data_Receptie',
         'Cantitate',
@@ -24,13 +27,12 @@ class Receptie extends Model
     protected $casts = [
         'ID_Productie' => 'integer',
         'ID_Comanda' => 'integer',
-        'ID_Produs' => 'integer',
         'ID_Utilizator' => 'integer',
         'Data_Receptie' => 'datetime',
         'Cantitate' => 'integer',
     ];
 
-    public function productie()
+    public function productie(): BelongsTo
     {
         return $this->belongsTo(
             Productie::class,
@@ -39,7 +41,7 @@ class Receptie extends Model
         );
     }
 
-    public function comanda()
+    public function comanda(): BelongsTo
     {
         return $this->belongsTo(
             Comanda::class,
@@ -48,12 +50,7 @@ class Receptie extends Model
         );
     }
 
-    public function produs()
-    {
-        return $this->belongsTo(Produs::class, 'ID_Produs', 'ID_Produs');
-    }
-
-    public function utilizator()
+    public function utilizator(): BelongsTo
     {
         return $this->belongsTo(
             Utilizator::class,

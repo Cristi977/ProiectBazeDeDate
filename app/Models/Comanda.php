@@ -2,10 +2,24 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasRoleTablePermissions;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Comanda extends Model
 {
+    use HasRoleTablePermissions;
+
+    public const STARI = [
+        'Asteptare',
+        'Productie',
+        'Finalizata',
+        'Livrata',
+        'Anulata',
+    ];
+
     protected $table = 'comenzi';
 
     protected $primaryKey = 'ID_Comanda';
@@ -26,7 +40,7 @@ class Comanda extends Model
         'Termen_Limita' => 'date',
     ];
 
-    public function manager()
+    public function manager(): BelongsTo
     {
         return $this->belongsTo(
             Utilizator::class,
@@ -35,7 +49,7 @@ class Comanda extends Model
         );
     }
 
-    public function produse()
+    public function produse(): BelongsToMany
     {
         return $this->belongsToMany(
             Produs::class,
@@ -50,17 +64,12 @@ class Comanda extends Model
         ]);
     }
 
-    public function productii()
+    public function productii(): HasMany
     {
         return $this->hasMany(Productie::class, 'ID_Comanda', 'ID_Comanda');
     }
 
-    public function receptii()
-    {
-        return $this->hasMany(Receptie::class, 'ID_Comanda', 'ID_Comanda');
-    }
-
-    public function iesiri()
+    public function iesiri(): HasMany
     {
         return $this->hasMany(
             GestionareIesire::class,
@@ -69,12 +78,11 @@ class Comanda extends Model
         );
     }
 
-    public function alerteMateriale()
+    public function calculeazaPretTotal(): float
     {
-        return $this->hasMany(
-            AlertaMaterial::class,
-            'ID_Comanda',
-            'ID_Comanda'
+        return (float) $this->produse->sum(
+            fn (Produs $produs): float => (float) $produs->pivot->Cantitate_Comandata
+                * (float) $produs->pivot->Pret_Unitate
         );
     }
 }

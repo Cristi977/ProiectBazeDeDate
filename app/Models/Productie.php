@@ -2,10 +2,23 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasRoleTablePermissions;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Productie extends Model
 {
+    use HasRoleTablePermissions;
+
+    public const STARI = [
+        'Planificata',
+        'In_lucru',
+        'Suspendata',
+        'Finalizata',
+        'Anulata',
+    ];
+
     protected $table = 'productie';
 
     protected $primaryKey = 'ID_Productie';
@@ -31,7 +44,7 @@ class Productie extends Model
         'Data_Finalizare' => 'datetime',
     ];
 
-    public function comanda()
+    public function comanda(): BelongsTo
     {
         return $this->belongsTo(
             Comanda::class,
@@ -40,12 +53,12 @@ class Productie extends Model
         );
     }
 
-    public function produs()
+    public function produs(): BelongsTo
     {
         return $this->belongsTo(Produs::class, 'ID_Produs', 'ID_Produs');
     }
 
-    public function pasCurent()
+    public function pasCurent(): BelongsTo
     {
         return $this->belongsTo(
             PasPrelucrare::class,
@@ -54,7 +67,7 @@ class Productie extends Model
         );
     }
 
-    public function executii()
+    public function executii(): HasMany
     {
         return $this->hasMany(
             ExecutieOperatie::class,
@@ -63,12 +76,8 @@ class Productie extends Model
         );
     }
 
-    public function receptii()
+    public function receptii(): HasMany
     {
-        return $this->hasMany(
-            Receptie::class,
-            'ID_Productie',
-            'ID_Productie'
-        );
+        return $this->hasMany(Receptie::class, 'ID_Productie', 'ID_Productie');
     }
 }

@@ -2,10 +2,14 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasRoleTablePermissions;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class ConsumMaterial extends Model
 {
+    use HasRoleTablePermissions;
+
     protected $table = 'consum_materiale';
 
     protected $primaryKey = 'ID_Consum';
@@ -26,7 +30,7 @@ class ConsumMaterial extends Model
         'Cantitate_Rebut' => 'decimal:4',
     ];
 
-    public function executie()
+    public function executie(): BelongsTo
     {
         return $this->belongsTo(
             ExecutieOperatie::class,
@@ -35,7 +39,7 @@ class ConsumMaterial extends Model
         );
     }
 
-    public function intrare()
+    public function intrare(): BelongsTo
     {
         return $this->belongsTo(
             IntrareMaterial::class,

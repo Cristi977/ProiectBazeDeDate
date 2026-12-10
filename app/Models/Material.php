@@ -2,10 +2,16 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasRoleTablePermissions;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 
 class Material extends Model
 {
+    use HasRoleTablePermissions;
+
     protected $table = 'materiale';
 
     protected $primaryKey = 'ID_Material';
@@ -25,7 +31,7 @@ class Material extends Model
         'Activ' => 'boolean',
     ];
 
-    public function produse()
+    public function produse(): BelongsToMany
     {
         return $this->belongsToMany(
             Produs::class,
@@ -37,7 +43,7 @@ class Material extends Model
         )->withPivot('Cantitate_Standard');
     }
 
-    public function intrari()
+    public function intrari(): HasMany
     {
         return $this->hasMany(
             IntrareMaterial::class,
@@ -46,7 +52,7 @@ class Material extends Model
         );
     }
 
-    public function consumuri()
+    public function consumuri(): HasManyThrough
     {
         return $this->hasManyThrough(
             ConsumMaterial::class,
@@ -58,12 +64,20 @@ class Material extends Model
         );
     }
 
-    public function alerte()
+    public function alerte(): HasMany
     {
         return $this->hasMany(
             AlertaMaterial::class,
             'ID_Material',
             'ID_Material'
         );
+    }
+
+    public function stocDisponibil(): float
+    {
+        $intrari = $this->intrari()->sum('Cantitate');
+        $consumuri = $this->consumuri()->sum('Cantitate_Consumata');
+
+        return (float) $intrari - (float) $consumuri;
     }
 }
